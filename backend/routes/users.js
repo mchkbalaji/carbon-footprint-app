@@ -8,7 +8,7 @@ const { autoSettleIfNeeded } = require('../engine/settlementEngine');
 const User = require('../models/User');
 const WeeklyRecord = require('../models/WeeklyRecord');
 const AppError = require('../utils/AppError');
-const { getCurrentWeekPeriod } = require('../utils/dateUtils');
+const { getCurrentWeekPeriod, weekPeriodToDateRange } = require('../utils/dateUtils');
 
 const router = express.Router();
 
@@ -74,9 +74,11 @@ router.get('/me', async (req, res, next) => {
       data: {
         user: user.toJSON(),
         current_period: currentPeriod,
+        current_week_label: weekPeriodToDateRange(currentPeriod),
         current_week: currentRecord
           ? {
               week_period: currentRecord.week_period,
+              week_label: weekPeriodToDateRange(currentRecord.week_period),
               budget: currentRecord.budget,
               starting_debt: currentRecord.starting_debt,
               total_co2e_spent: currentRecord.total_co2e_spent,

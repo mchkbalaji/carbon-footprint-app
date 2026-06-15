@@ -193,20 +193,20 @@ const LogActivityModal = ({ isOpen, onClose, onActivityLogged, defaultCategory =
             </div>
           ) : activeTab === 'ocr' ? (
             <div className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-gray-300 rounded-xl bg-gray-50 hover:bg-gray-100 transition">
-              <label className="cursor-pointer flex flex-col items-center">
+              <label className="cursor-pointer flex flex-col items-center w-full">
                 <div className="w-12 h-12 bg-white rounded-full shadow-sm flex items-center justify-center mb-3">
                   <span className="text-xl">📸</span>
                 </div>
-                <span className="text-sm font-semibold text-gray-700">Upload Receipt Image</span>
-                <span className="text-xs text-gray-400 mt-1 mb-4">JPEG, PNG, WEBP (Max 5MB)</span>
+                <span className="text-sm font-semibold text-gray-700">Take Photo or Upload Receipt</span>
+                <span className="text-xs text-gray-400 mt-1 mb-4">Camera, JPEG, PNG, WEBP (Max 5MB)</span>
                 <input 
                   type="file" 
-                  accept="image/jpeg,image/png,image/webp" 
+                  accept="image/*" 
                   className="hidden" 
                   onChange={(e) => setReceiptFile(e.target.files[0])}
                 />
                 {receiptFile && (
-                  <span className="text-xs font-medium text-brand-green bg-green-50 px-3 py-1 rounded-full">
+                  <span className="text-xs font-medium text-brand-green bg-green-50 px-3 py-1 rounded-full text-center truncate max-w-xs">
                     Selected: {receiptFile.name}
                   </span>
                 )}

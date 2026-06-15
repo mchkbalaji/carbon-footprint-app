@@ -105,6 +105,32 @@ function periodToLabel(period) {
 }
 
 /**
+ * Converts a YYYY-Www ISO week string into a friendly "15 Jun – 21 Jun 2026" date range.
+ * ISO weeks run Monday–Sunday.
+ *
+ * @param {string} period - e.g. "2026-W25"
+ * @returns {string}        e.g. "15 Jun – 21 Jun 2026"
+ */
+function weekPeriodToDateRange(period) {
+  const [yearStr, weekStr] = period.split('-W');
+  const year = parseInt(yearStr, 10);
+  const week = parseInt(weekStr, 10);
+
+  // Find Jan 4 of the year (always in week 1) then get its Monday
+  const jan4 = new Date(year, 0, 4);
+  const jan4DayOfWeek = (jan4.getDay() + 6) % 7; // Mon=0 … Sun=6
+  const week1Monday = new Date(jan4.getTime() - jan4DayOfWeek * 86400000);
+
+  // Monday of the requested week
+  const monday = new Date(week1Monday.getTime() + (week - 1) * 7 * 86400000);
+  // Sunday of the requested week
+  const sunday = new Date(monday.getTime() + 6 * 86400000);
+
+  const fmt = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  return `${fmt(monday)} – ${fmt(sunday)} ${sunday.getFullYear()}`;
+}
+
+/**
  * Validates that a string is a valid YYYY-Www period.
  *
  * @param {string} period
@@ -121,5 +147,6 @@ module.exports = {
   incrementWeekPeriod,
   decrementWeekPeriod,
   periodToLabel,
+  weekPeriodToDateRange,
   isValidPeriod,
 };

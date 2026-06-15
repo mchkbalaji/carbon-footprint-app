@@ -71,7 +71,7 @@ const ForestProfile = () => {
                 }}
               >
                 <div>
-                  <p className="font-bold text-brand-text group-hover:text-brand-green transition">{record.week_period}</p>
+                  <p className="font-bold text-brand-text group-hover:text-brand-green transition">{record.week_label || record.week_period}</p>
                   <p className="text-xs text-gray-500 capitalize">{record.status.replace('_', ' ')}</p>
                 </div>
                 

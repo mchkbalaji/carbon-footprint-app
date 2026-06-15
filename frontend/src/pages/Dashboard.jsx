@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { useAuth } from '../context/AuthContext';
 import apiClient from '../api/apiClient';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -6,6 +6,20 @@ import BalanceGauge from '../components/BalanceGauge';
 import LogActivityModal from '../components/LogActivityModal';
 import { PlusCircle, TreePine, History, Settings, LogOut } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+
+// Compute a "15 Jun – 21 Jun 2026" label for the current ISO week (Mon–Sun)
+// Pure client-side — no loading time, no API dependency.
+function getCurrentWeekLabel() {
+  const now = new Date();
+  // ISO Monday: shift so Mon=0, Sun=6
+  const dayOfWeek = (now.getDay() + 6) % 7;
+  const monday = new Date(now);
+  monday.setDate(now.getDate() - dayOfWeek);
+  const sunday = new Date(monday);
+  sunday.setDate(monday.getDate() + 6);
+  const fmt = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  return `${fmt(monday)} – ${fmt(sunday)} ${sunday.getFullYear()}`;
+}
 
 const Dashboard = () => {
   const { user, logout, updateContextUser } = useAuth();
@@ -26,6 +40,9 @@ const Dashboard = () => {
     initialData: user,
   });
 
+  const userInfo = userData || user;
+  const weekLabel = useMemo(() => getCurrentWeekLabel(), []);
+
   // Fetch current week activities
   const { data: activities = [], isLoading: activitiesLoading } = useQuery({
     queryKey: ['activities', 'current-week'],
@@ -45,9 +62,9 @@ const Dashboard = () => {
     }
   });
 
-  const balance = userData?.current_week_balance || 0;
-  const budget = userData?.weekly_budget_kgco2e || 0;
-  const debt = userData?.carried_over_debt || 0;
+  const balance = userInfo?.current_week_balance || 0;
+  const budget = userInfo?.weekly_budget_kgco2e || 0;
+  const debt = userInfo?.carried_over_debt || 0;
 
   const handleOpenModal = (category) => {
     setDefaultCategory(category);
@@ -68,7 +85,7 @@ const Dashboard = () => {
     }
   };
 
-  if (userLoading && !userData) {
+  if (userLoading && !userInfo) {
     return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   }
 
@@ -77,8 +94,8 @@ const Dashboard = () => {
       {/* Header */}
       <div className="flex justify-between items-center mb-8">
         <div>
-          <h1 className="text-2xl font-extrabold text-brand-green">Hello, {userData?.name.split(' ')[0]}</h1>
-          <p className="text-gray-500 text-sm">Let's track your footprint today.</p>
+          <h1 className="text-2xl font-extrabold text-brand-green">Hello, {userInfo?.name?.split(' ')[0]}</h1>
+          <p className="text-gray-500 text-sm">{weekLabel || 'Loading week...'}</p>
         </div>
         <button onClick={logout} className="p-2 bg-white rounded-full shadow-sm text-gray-500 hover:text-brand-red transition">
           <LogOut className="w-5 h-5" />

@@ -4,7 +4,7 @@ const express = require('express');
 const { verifyToken } = require('../middleware/auth');
 const WeeklyRecord = require('../models/WeeklyRecord');
 const AppError = require('../utils/AppError');
-const { getCurrentWeekPeriod } = require('../utils/dateUtils');
+const { getCurrentWeekPeriod, weekPeriodToDateRange } = require('../utils/dateUtils');
 
 const router = express.Router();
 router.use(verifyToken);
@@ -25,7 +25,7 @@ router.get('/', async (req, res, next) => {
       status: 'success',
       data: {
         count: records.length,
-        records,
+        records: records.map(r => ({ ...r, week_label: weekPeriodToDateRange(r.week_period) })),
       },
     });
   } catch (err) {
@@ -64,6 +64,7 @@ router.get('/current', async (req, res, next) => {
       status: 'success',
       data: {
         week_period: currentPeriod,
+        week_label: weekPeriodToDateRange(currentPeriod),
         record,
         current_balance: req.user.current_week_balance,
       },
