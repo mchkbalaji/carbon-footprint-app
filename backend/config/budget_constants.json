@@ -1,0 +1,32 @@
+{
+  "_comment": "Carbon budget formula constants — spec §4.3. Edit these values to tune budgets without code changes.",
+
+  "BASE_GROCERY_BUDGET_KG_CO2E": 60,
+  "BASE_FUEL_BUDGET_KG_CO2E": 40,
+
+  "DIET_MULTIPLIERS": {
+    "vegan": 0.8,
+    "vegetarian": 1.0,
+    "eggetarian": 1.15,
+    "non_vegetarian": 1.4
+  },
+
+  "FUEL_MULTIPLIERS": {
+    "none": 0.0,
+    "public_transport": 0.5,
+    "two_wheeler_petrol": 1.0,
+    "two_wheeler_cng": 0.75,
+    "two_wheeler_electric": 0.3,
+    "four_wheeler_petrol": 2.2,
+    "four_wheeler_diesel": 2.0,
+    "four_wheeler_cng": 1.6,
+    "four_wheeler_electric": 0.6
+  },
+
+  "_notes": {
+    "grocery_formula": "grocery_budget = BASE_GROCERY_BUDGET * household_size * diet_multiplier",
+    "fuel_formula": "fuel_budget = BASE_FUEL_BUDGET * fuel_multiplier",
+    "total_formula": "monthly_budget_kgco2e = grocery_budget + fuel_budget",
+    "fuel_key_convention": "{primary_transport_mode}_{vehicle_fuel_type} (e.g. two_wheeler_petrol). Use 'none' when mode is none or public_transport."
+  }
+}

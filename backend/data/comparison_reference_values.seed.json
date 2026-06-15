@@ -1,0 +1,148 @@
+[
+  {
+    "_comment": "Sources: Carbon Trust, IEA, various life-cycle assessment studies. Values are approximate and intended for educational comparison, not precise science.",
+
+    "label": "Kettle boil",
+    "co2e_value": 0.015,
+    "unit_description": "per boil (1 litre, electric kettle)",
+    "min_applicable_co2e": 1.5,
+    "max_applicable_co2e": null,
+    "phrasing_templates": [
+      "That's like boiling a kettle {count} times!",
+      "Your footprint equals {count} cups of tea boiled.",
+      "Imagine boiling water {count} times — that's your month."
+    ]
+  },
+  {
+    "label": "Smartphone charge",
+    "co2e_value": 0.008,
+    "unit_description": "per full charge (avg smartphone)",
+    "min_applicable_co2e": 1.0,
+    "max_applicable_co2e": null,
+    "phrasing_templates": [
+      "That's {count} full phone charges!",
+      "You could charge your smartphone {count} times with that energy.",
+      "Equivalent to charging your phone {count} times."
+    ]
+  },
+  {
+    "label": "1 km car drive (petrol)",
+    "co2e_value": 0.12,
+    "unit_description": "per km in a petrol car",
+    "min_applicable_co2e": 5.0,
+    "max_applicable_co2e": null,
+    "phrasing_templates": [
+      "That's driving a petrol car {count} km!",
+      "Or driving {count} km on a petrol car.",
+      "Equivalent to {count} km of petrol car travel."
+    ]
+  },
+  {
+    "label": "Netflix HD streaming",
+    "co2e_value": 0.036,
+    "unit_description": "per hour of HD streaming",
+    "min_applicable_co2e": 2.0,
+    "max_applicable_co2e": null,
+    "phrasing_templates": [
+      "That's {count} hours of HD Netflix streaming!",
+      "You could binge {count} hours of HD video with that footprint.",
+      "Equivalent to {count} hours of HD streaming."
+    ]
+  },
+  {
+    "label": "Plastic bottle production",
+    "co2e_value": 0.083,
+    "unit_description": "per 500ml PET bottle produced",
+    "min_applicable_co2e": 2.0,
+    "max_applicable_co2e": null,
+    "phrasing_templates": [
+      "That's producing {count} plastic water bottles!",
+      "Equivalent to manufacturing {count} single-use plastic bottles.",
+      "Like making {count} throwaway plastic bottles."
+    ]
+  },
+  {
+    "label": "Cup of coffee",
+    "co2e_value": 0.28,
+    "unit_description": "per cup (including milk)",
+    "min_applicable_co2e": 5.0,
+    "max_applicable_co2e": null,
+    "phrasing_templates": [
+      "That's {count} cups of coffee!",
+      "Equivalent to {count} milky coffees.",
+      "Like drinking {count} cups of coffee."
+    ]
+  },
+  {
+    "label": "Beef burger",
+    "co2e_value": 4.0,
+    "unit_description": "per beef burger patty",
+    "min_applicable_co2e": 20.0,
+    "max_applicable_co2e": null,
+    "phrasing_templates": [
+      "That's the carbon of {count} beef burgers!",
+      "Like eating {count} beef burgers.",
+      "Equivalent to {count} beef burger patties."
+    ]
+  },
+  {
+    "label": "Tree absorption (monthly)",
+    "co2e_value": 1.75,
+    "unit_description": "per month (one mature tree absorbs ~21 kg CO2/year)",
+    "min_applicable_co2e": 5.0,
+    "max_applicable_co2e": null,
+    "phrasing_templates": [
+      "It would take {count} trees a whole month to absorb that!",
+      "You'd need {count} trees working for a month to offset this.",
+      "That's what {count} mature trees absorb in a month."
+    ]
+  },
+  {
+    "label": "Short-haul flight (per km)",
+    "co2e_value": 0.255,
+    "unit_description": "per km flown (economy, short-haul incl. radiative forcing)",
+    "min_applicable_co2e": 15.0,
+    "max_applicable_co2e": null,
+    "phrasing_templates": [
+      "That's equivalent to flying {count} km on a short-haul flight!",
+      "Or {count} km worth of short-haul air travel.",
+      "Like being in the air for {count} km."
+    ]
+  },
+  {
+    "label": "LED bulb (100 hours)",
+    "co2e_value": 0.08,
+    "unit_description": "per 100 hours of a 10W LED bulb",
+    "min_applicable_co2e": 2.0,
+    "max_applicable_co2e": null,
+    "phrasing_templates": [
+      "That's like running a LED bulb for {count} × 100 hours!",
+      "Equivalent to {count} × 100 hours of LED lighting.",
+      "Your footprint powers a LED bulb for {count} × 100 hours."
+    ]
+  },
+  {
+    "label": "Sending 100 emails",
+    "co2e_value": 0.04,
+    "unit_description": "per 100 emails sent (avg with attachments)",
+    "min_applicable_co2e": 1.0,
+    "max_applicable_co2e": 500.0,
+    "phrasing_templates": [
+      "That's the carbon of sending {count} × 100 emails!",
+      "Equivalent to {count} × 100 email messages.",
+      "Like hitting send on {count} × 100 emails."
+    ]
+  },
+  {
+    "label": "Hour of air conditioning",
+    "co2e_value": 1.25,
+    "unit_description": "per hour of 1.5-ton split AC (India grid average)",
+    "min_applicable_co2e": 10.0,
+    "max_applicable_co2e": null,
+    "phrasing_templates": [
+      "That's {count} hours of running an AC!",
+      "Like cooling your room with AC for {count} hours.",
+      "Equivalent to {count} hours of air conditioning."
+    ]
+  }
+]

@@ -1,0 +1,141 @@
+[
+  {
+    "_comment": "GROCERIES — kgCO2e per kg unless unit specified. Sources: FAO, Our World in Data, IPCC AR6.",
+
+    "category": "grocery",
+    "item_key": "rice",
+    "display_name": "Rice",
+    "unit": "kg",
+    "co2e_per_unit": 2.7,
+    "aliases": ["basmati", "white rice", "brown rice", "chawal", "sona masoori"],
+    "avg_unit_weight_kg": null
+  },
+  {
+    "category": "grocery",
+    "item_key": "wheat_flour",
+    "display_name": "Wheat Flour (Atta)",
+    "unit": "kg",
+    "co2e_per_unit": 1.57,
+    "aliases": ["atta", "wheat", "flour", "maida", "whole wheat", "gehun"],
+    "avg_unit_weight_kg": null
+  },
+  {
+    "category": "grocery",
+    "item_key": "lentils",
+    "display_name": "Lentils / Dal",
+    "unit": "kg",
+    "co2e_per_unit": 0.9,
+    "aliases": ["dal", "daal", "pulses", "toor dal", "moong dal", "chana dal", "urad dal", "masoor", "rajma", "kidney beans", "chickpeas", "chana"],
+    "avg_unit_weight_kg": null
+  },
+  {
+    "category": "grocery",
+    "item_key": "potato",
+    "display_name": "Potato",
+    "unit": "kg",
+    "co2e_per_unit": 0.46,
+    "aliases": ["potatoes", "aloo", "baby potato"],
+    "avg_unit_weight_kg": 0.15
+  },
+  {
+    "category": "grocery",
+    "item_key": "onion",
+    "display_name": "Onion",
+    "unit": "kg",
+    "co2e_per_unit": 0.5,
+    "aliases": ["onions", "pyaaz", "pyaz", "shallots", "red onion"],
+    "avg_unit_weight_kg": 0.12
+  },
+  {
+    "category": "grocery",
+    "item_key": "tomato",
+    "display_name": "Tomato",
+    "unit": "kg",
+    "co2e_per_unit": 1.44,
+    "aliases": ["tomatoes", "tamatar", "cherry tomato"],
+    "avg_unit_weight_kg": 0.1
+  },
+  {
+    "category": "grocery",
+    "item_key": "cauliflower",
+    "display_name": "Cauliflower",
+    "unit": "kg",
+    "co2e_per_unit": 0.4,
+    "aliases": ["gobi", "gobhi", "phool gobhi", "cauliflowers"],
+    "avg_unit_weight_kg": 0.6
+  },
+  {
+    "category": "grocery",
+    "item_key": "chicken",
+    "display_name": "Chicken",
+    "unit": "kg",
+    "co2e_per_unit": 5.7,
+    "aliases": ["murgi", "murgh", "broiler", "poultry", "chicken breast", "chicken leg"],
+    "avg_unit_weight_kg": null
+  },
+  {
+    "category": "grocery",
+    "item_key": "eggs",
+    "display_name": "Eggs",
+    "unit": "unit",
+    "co2e_per_unit": 0.2,
+    "aliases": ["egg", "anda", "ande"],
+    "avg_unit_weight_kg": 0.06
+  },
+  {
+    "category": "grocery",
+    "item_key": "milk",
+    "display_name": "Milk",
+    "unit": "litre",
+    "co2e_per_unit": 1.6,
+    "aliases": ["doodh", "whole milk", "toned milk", "skim milk", "amul milk"],
+    "avg_unit_weight_kg": null
+  },
+  {
+    "category": "grocery",
+    "item_key": "paneer",
+    "display_name": "Paneer / Cheese",
+    "unit": "kg",
+    "co2e_per_unit": 8.5,
+    "aliases": ["cheese", "cottage cheese", "panir"],
+    "avg_unit_weight_kg": null
+  },
+  {
+    "category": "grocery",
+    "item_key": "cooking_oil",
+    "display_name": "Cooking Oil",
+    "unit": "litre",
+    "co2e_per_unit": 3.25,
+    "aliases": ["oil", "sunflower oil", "mustard oil", "groundnut oil", "palm oil", "vegetable oil", "refined oil", "tel"],
+    "avg_unit_weight_kg": null
+  },
+  {
+    "_comment": "FUELS — kgCO2e per litre (petrol/diesel) or per kg (CNG).",
+
+    "category": "fuel",
+    "item_key": "petrol",
+    "display_name": "Petrol",
+    "unit": "litre",
+    "co2e_per_unit": 2.31,
+    "aliases": ["gasoline", "unleaded", "regular petrol", "filled petrol", "petrol filled"],
+    "avg_unit_weight_kg": null
+  },
+  {
+    "category": "fuel",
+    "item_key": "diesel",
+    "display_name": "Diesel",
+    "unit": "litre",
+    "co2e_per_unit": 2.68,
+    "aliases": ["diesel fuel", "hsd", "high speed diesel"],
+    "avg_unit_weight_kg": null
+  },
+  {
+    "category": "fuel",
+    "item_key": "cng",
+    "display_name": "CNG (Compressed Natural Gas)",
+    "unit": "kg",
+    "co2e_per_unit": 2.1,
+    "aliases": ["compressed natural gas", "natural gas", "cng fuel"],
+    "avg_unit_weight_kg": null
+  }
+]
