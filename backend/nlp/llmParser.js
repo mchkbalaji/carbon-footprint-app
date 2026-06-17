@@ -1,16 +1,17 @@
 'use strict';
 
 /**
- * LLM Parser — spec §6.4 (Phase 2 stub)
+ * LLM Parser — spec §6.4
  *
- * Falls back to the local matcher result or an empty array when LLM is unavailable.
- * This ensures zero-LLM operation is the default behavior (spec §13).
+ * Wraps the llmClient's `parseNaturalLanguage` function with additional
+ * validation against the known emission factors table. Falls back gracefully
+ * to null if the LLM is unavailable or returns unparseable output.
  *
- * Phase 2: Will call llmClient.complete() with a constrained prompt containing
- * all valid item_keys, then validate and return parsed items.
+ * This ensures zero-LLM operation is safe — callers show the structured form
+ * when this returns null.
  */
 
-const { complete, LLMError } = require('../llm/llmClient');
+const { parseNaturalLanguage } = require('../llm/llmClient');
 
 /**
  * Builds the system prompt for LLM parsing (spec §6.4).
@@ -58,10 +59,8 @@ function validateLLMOutput(parsed, validKeys) {
 }
 
 /**
- * Attempts to parse a natural-language input using the LLM.
- *
- * PHASE 1 (stub): Always falls back gracefully — returns null (caller shows structured form).
- * PHASE 2: Will make a real LLM call with retry.
+ * Attempts to parse a natural-language input using the LLM, then validates
+ * the output against the known emission factors.
  *
  * @param {string}   rawInput - The user's free-text input
  * @param {object[]} factors  - All emission factor documents
@@ -70,22 +69,18 @@ function validateLLMOutput(parsed, validKeys) {
  */
 async function parseWithLLM(rawInput, factors) {
   try {
-    const systemPrompt = buildSystemPrompt(factors);
-    const responseText = await complete(systemPrompt, rawInput, { temperature: 0, maxTokens: 300 });
+    // Use the shared llmClient which handles Gemini API calls
+    const parsedItems = await parseNaturalLanguage(rawInput);
 
-    // Strip any accidental markdown fences
-    const cleaned = responseText.replace(/```json\n?|\n?```/g, '').trim();
-    const parsed = JSON.parse(cleaned);
-
-    const validKeys = new Set(factors.map((f) => f.item_key));
-    return validateLLMOutput(parsed, validKeys);
-  } catch (err) {
-    if (err instanceof LLMError || err.isLLMError) {
-      // Expected — LLM is disabled in Phase 1
+    if (!parsedItems || !Array.isArray(parsedItems) || parsedItems.length === 0) {
       return null;
     }
 
-    // JSON parse error or validation error
+    // Validate against known factors
+    const validKeys = new Set(factors.map((f) => f.item_key));
+    return validateLLMOutput(parsedItems, validKeys);
+  } catch (err) {
+    // Any error (API key missing, network, parse failure) → graceful fallback
     console.error('[LLMParser] Failed to parse LLM response:', err.message);
     return null;
   }

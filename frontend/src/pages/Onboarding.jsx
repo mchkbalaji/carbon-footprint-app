@@ -55,30 +55,34 @@ const Onboarding = () => {
     }
   };
 
+  const showVehicleFuel = formData.primary_transport_mode === 'two_wheeler' || formData.primary_transport_mode === 'four_wheeler';
+
   return (
-    <div className="min-h-screen flex items-center justify-center p-4">
+    <main className="min-h-screen flex items-center justify-center p-4">
       <div className="bg-white p-8 rounded-3xl shadow-lg border border-gray-100 max-w-md w-full">
-        <h2 className="text-3xl font-extrabold text-brand-green mb-2 text-center">
+        <h1 className="text-3xl font-extrabold text-brand-green mb-2 text-center">
           {isLogin ? 'Welcome Back' : 'Join Carbon Bank'}
-        </h2>
+        </h1>
         <p className="text-gray-500 text-center mb-8">
           {isLogin ? 'Login to check your carbon balance.' : 'Set up your personalized carbon budget.'}
         </p>
 
         {error && (
-          <div className="bg-red-50 text-brand-red p-3 rounded-lg mb-6 text-sm border border-red-100">
+          <div className="bg-red-50 text-brand-red p-3 rounded-lg mb-6 text-sm border border-red-100" role="alert" aria-live="assertive">
             {error}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-5">
+        <form onSubmit={handleSubmit} className="space-y-5" aria-busy={loading} noValidate>
           {!isLogin && (
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Name</label>
+              <label htmlFor="onboarding-name" className="block text-sm font-medium text-gray-700 mb-1">Name</label>
               <input
+                id="onboarding-name"
                 type="text"
                 name="name"
                 required
+                autoComplete="name"
                 className="w-full px-4 py-2 rounded-xl border border-gray-300 focus:border-brand-green focus:ring-1 focus:ring-brand-green outline-none transition"
                 value={formData.name}
                 onChange={handleChange}
@@ -87,11 +91,13 @@ const Onboarding = () => {
           )}
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+            <label htmlFor="onboarding-email" className="block text-sm font-medium text-gray-700 mb-1">Email</label>
             <input
+              id="onboarding-email"
               type="email"
               name="email"
               required
+              autoComplete="email"
               className="w-full px-4 py-2 rounded-xl border border-gray-300 focus:border-brand-green focus:ring-1 focus:ring-brand-green outline-none transition"
               value={formData.email}
               onChange={handleChange}
@@ -99,12 +105,14 @@ const Onboarding = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
+            <label htmlFor="onboarding-password" className="block text-sm font-medium text-gray-700 mb-1">Password</label>
             <input
+              id="onboarding-password"
               type="password"
               name="password"
               required
               minLength={8}
+              autoComplete={isLogin ? 'current-password' : 'new-password'}
               className="w-full px-4 py-2 rounded-xl border border-gray-300 focus:border-brand-green focus:ring-1 focus:ring-brand-green outline-none transition"
               value={formData.password}
               onChange={handleChange}
@@ -114,8 +122,9 @@ const Onboarding = () => {
           {!isLogin && (
             <>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Household Size</label>
+                <label htmlFor="onboarding-household" className="block text-sm font-medium text-gray-700 mb-1">Household Size</label>
                 <input
+                  id="onboarding-household"
                   type="number"
                   name="household_size"
                   min="1"
@@ -128,8 +137,9 @@ const Onboarding = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Diet Type</label>
+                <label htmlFor="onboarding-diet" className="block text-sm font-medium text-gray-700 mb-1">Diet Type</label>
                 <select
+                  id="onboarding-diet"
                   name="diet_type"
                   className="w-full px-4 py-2 rounded-xl border border-gray-300 focus:border-brand-green focus:ring-1 focus:ring-brand-green outline-none transition"
                   value={formData.diet_type}
@@ -143,8 +153,9 @@ const Onboarding = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Primary Transport Mode</label>
+                <label htmlFor="onboarding-transport" className="block text-sm font-medium text-gray-700 mb-1">Primary Transport Mode</label>
                 <select
+                  id="onboarding-transport"
                   name="primary_transport_mode"
                   className="w-full px-4 py-2 rounded-xl border border-gray-300 focus:border-brand-green focus:ring-1 focus:ring-brand-green outline-none transition"
                   value={formData.primary_transport_mode}
@@ -157,10 +168,11 @@ const Onboarding = () => {
                 </select>
               </div>
 
-              {(formData.primary_transport_mode === 'two_wheeler' || formData.primary_transport_mode === 'four_wheeler') && (
+              {showVehicleFuel && (
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Vehicle Fuel Type</label>
+                  <label htmlFor="onboarding-fuel" className="block text-sm font-medium text-gray-700 mb-1">Vehicle Fuel Type</label>
                   <select
+                    id="onboarding-fuel"
                     name="vehicle_fuel_type"
                     className="w-full px-4 py-2 rounded-xl border border-gray-300 focus:border-brand-green focus:ring-1 focus:ring-brand-green outline-none transition"
                     value={formData.vehicle_fuel_type}
@@ -195,7 +207,7 @@ const Onboarding = () => {
           </button>
         </p>
       </div>
-    </div>
+    </main>
   );
 };
 

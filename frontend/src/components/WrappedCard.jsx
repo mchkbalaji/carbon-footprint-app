@@ -25,7 +25,7 @@ const WrappedCard = ({ card, isActive, onNext, onPrev, onClose, isLast, isFirst 
       case 'summary':
         return (
           <div className="flex flex-col items-center justify-center my-8">
-            <div className="relative w-48 h-48 rounded-full border-8 border-white/20 flex flex-col items-center justify-center">
+            <div className="relative w-48 h-48 rounded-full border-8 border-white/20 flex flex-col items-center justify-center" aria-label={`${card.visual_data.spent?.toFixed(0)} kilograms CO2 equivalent spent, ${card.visual_data.percentage_used?.toFixed(0)} percent of budget`}>
               <span className="text-4xl font-bold">{card.visual_data.spent?.toFixed(0)}</span>
               <span className="text-sm opacity-80 uppercase tracking-widest mt-1">kg CO₂e</span>
               <div className="absolute -bottom-4 bg-white text-gray-900 px-4 py-1 rounded-full text-sm font-bold shadow-lg">
@@ -48,7 +48,7 @@ const WrappedCard = ({ card, isActive, onNext, onPrev, onClose, isLast, isFirst 
         return (
           <div className="my-8 flex flex-col gap-6">
             {card.visual_data.comparisons?.map((comp, i) => (
-              <div key={i} className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20">
+              <div key={i} className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20" aria-label={`${comp.count} ${comp.label}s — ${comp.text}`}>
                 <p className="text-2xl font-bold mb-2">{comp.count}</p>
                 <p className="text-lg opacity-90">{comp.label}s</p>
                 <p className="text-sm opacity-75 mt-2 italic">{comp.text}</p>
@@ -60,16 +60,16 @@ const WrappedCard = ({ card, isActive, onNext, onPrev, onClose, isLast, isFirst 
       case 'result':
         return (
           <div className="my-8 flex flex-col items-center">
-            <div className="text-6xl mb-6">
+            <div className="text-6xl mb-6" aria-hidden="true">
               {card.visual_data.status === 'positive' ? '🌳' : '⚠️'}
             </div>
             <div className="flex gap-8 text-center">
-              <div>
+              <div aria-label={`Ending balance: ${Math.abs(card.visual_data.ending_balance).toFixed(1)} kilograms`}>
                 <p className="text-sm opacity-80 uppercase tracking-wider mb-1">Balance</p>
                 <p className="text-3xl font-bold">{Math.abs(card.visual_data.ending_balance).toFixed(1)}</p>
               </div>
               {card.visual_data.status === 'positive' && (
-                <div>
+                <div aria-label={`Current streak: ${card.visual_data.current_streak} weeks`}>
                   <p className="text-sm opacity-80 uppercase tracking-wider mb-1">Streak</p>
                   <p className="text-3xl font-bold">{card.visual_data.current_streak} <span className="text-base font-normal">wks</span></p>
                 </div>
@@ -84,11 +84,15 @@ const WrappedCard = ({ card, isActive, onNext, onPrev, onClose, isLast, isFirst 
   };
 
   return (
-    <div className={`absolute inset-0 flex flex-col ${bgClass} ${textClass} transition-colors duration-500`}>
+    <div
+      className={`absolute inset-0 flex flex-col ${bgClass} ${textClass} transition-colors duration-500`}
+      role="region"
+      aria-label={card.title}
+    >
       {/* Header / Nav */}
       <div className="p-6 flex justify-between items-center z-10">
-        <button onClick={onClose} className="p-2 rounded-full hover:bg-black/10 transition">
-          <X className="w-6 h-6" />
+        <button onClick={onClose} aria-label="Close report" className="p-2 rounded-full hover:bg-black/10 transition">
+          <X className="w-6 h-6" aria-hidden="true" />
         </button>
       </div>
 
@@ -105,14 +109,16 @@ const WrappedCard = ({ card, isActive, onNext, onPrev, onClose, isLast, isFirst 
         <button 
           onClick={onPrev} 
           disabled={isFirst}
+          aria-label="Previous card"
           className={`p-4 rounded-full bg-white/20 backdrop-blur hover:bg-white/30 transition ${isFirst ? 'opacity-0 pointer-events-none' : ''}`}
         >
-          <ArrowLeft className="w-6 h-6" />
+          <ArrowLeft className="w-6 h-6" aria-hidden="true" />
         </button>
         
         {isLast ? (
           <button 
             onClick={onClose}
+            aria-label="Finish and close report"
             className="px-8 py-4 rounded-full bg-white text-gray-900 font-bold hover:scale-105 transition shadow-xl"
           >
             Done
@@ -120,9 +126,10 @@ const WrappedCard = ({ card, isActive, onNext, onPrev, onClose, isLast, isFirst 
         ) : (
           <button 
             onClick={onNext}
+            aria-label="Next card"
             className="p-4 rounded-full bg-white/20 backdrop-blur hover:bg-white/30 transition"
           >
-            <ArrowRight className="w-6 h-6" />
+            <ArrowRight className="w-6 h-6" aria-hidden="true" />
           </button>
         )}
       </div>

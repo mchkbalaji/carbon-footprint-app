@@ -10,15 +10,20 @@ const BalanceGauge = ({ balance, budget }) => {
   const percentageSpent = Math.min((spent / budget) * 100, 100);
   
   let barColor = 'bg-brand-green';
+  let statusText = 'on track';
   if (isDebt) {
     barColor = 'bg-brand-red';
+    statusText = 'in debt';
   } else if (percentageSpent > 80) {
     barColor = 'bg-brand-amber';
+    statusText = 'nearing limit';
   }
 
+  const balanceLabel = `${Math.abs(balance).toFixed(1)} kilograms CO2 equivalent ${isDebt ? 'debt' : 'remaining'} out of ${budget.toFixed(1)} budget. ${percentageSpent.toFixed(0)} percent used, ${statusText}.`;
+
   return (
-    <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-      <h3 className="text-lg font-semibold text-brand-text mb-4">Carbon Balance</h3>
+    <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100" aria-label={balanceLabel}>
+      <h2 className="text-lg font-semibold text-brand-text mb-4">Carbon Balance</h2>
       
       <div className="flex justify-between items-end mb-2">
         <div>
@@ -34,7 +39,14 @@ const BalanceGauge = ({ balance, budget }) => {
       </div>
 
       {/* Progress Bar Container */}
-      <div className="h-4 w-full bg-gray-100 rounded-full overflow-hidden mt-4 relative">
+      <div
+        className="h-4 w-full bg-gray-100 rounded-full overflow-hidden mt-4 relative"
+        role="progressbar"
+        aria-valuenow={Math.round(percentageSpent)}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label={`Carbon budget: ${percentageSpent.toFixed(0)}% used`}
+      >
         <div 
           className={`h-full rounded-full transition-all duration-500 ease-out ${barColor}`}
           style={{ width: `${percentageSpent}%` }}

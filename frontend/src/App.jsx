@@ -22,7 +22,7 @@ const queryClient = new QueryClient({
 const ProtectedRoute = ({ children }) => {
   const { user, isLoading } = useAuth();
   
-  if (isLoading) return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+  if (isLoading) return <div className="min-h-screen flex items-center justify-center" role="status" aria-live="polite">Loading...</div>;
   if (!user) return <Navigate to="/" />;
   
   return children;
@@ -31,7 +31,7 @@ const ProtectedRoute = ({ children }) => {
 const PublicOnlyRoute = ({ children }) => {
   const { user, isLoading } = useAuth();
   
-  if (isLoading) return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+  if (isLoading) return <div className="min-h-screen flex items-center justify-center" role="status" aria-live="polite">Loading...</div>;
   if (user) return <Navigate to="/dashboard" />;
   
   return children;
